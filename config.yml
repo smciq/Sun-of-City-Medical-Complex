@@ -1,0 +1,35 @@
+backend:
+  name: turbo-github
+  turbo_site_id: "ADD_YOUR_DECAP_TURBO_SITE_ID"
+  repo: "ADD_GITHUB_USERNAME/ADD_REPOSITORY_NAME"
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+locale: "ar"
+
+collections:
+  - name: "site"
+    label: "بيانات المجمع"
+    files:
+      - name: "main"
+        label: "بيانات المجمع والأطباء"
+        file: "content/site-data.json"
+        format: "json"
+        fields:
+          - { label: "اسم المجمع", name: "clinic_name", widget: "string" }
+          - { label: "الاسم المختصر", name: "short_name", widget: "string" }
+          - { label: "رابط إنستغرام", name: "instagram", widget: "string" }
+          - { label: "رابط خرائط Google", name: "maps", widget: "string" }
+          - { label: "رقم الشكاوى", name: "complaints_phone", widget: "string" }
+          - { label: "اسم المختبر", name: "lab_name", widget: "string" }
+          - { label: "وصف المختبر", name: "lab_description", widget: "string" }
+          - label: "الأطباء"
+            name: "doctors"
+            widget: "list"
+            fields:
+              - { label: "اسم الطبيب", name: "name", widget: "string" }
+              - { label: "الصفة", name: "gender", widget: "select", options: ["طبيب", "طبيبة"] }
+              - { label: "الاختصاص", name: "specialty", widget: "text" }
+              - { label: "رقم السكرتارية", name: "phone", widget: "string" }
